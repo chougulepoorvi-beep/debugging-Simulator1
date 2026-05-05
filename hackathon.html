@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debugging Practice Simulator</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#0f172a;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+.container{
+  max-width:600px;
+  margin:auto;
+  background:#1e293b;
+  padding:20px;
+  border-radius:10px;
+}
+
+code{
+  display:block;
+  background:black;
+  padding:15px;
+  margin:15px 0;
+  border-radius:5px;
+  text-align:left;
+}
+
+button{
+  padding:10px 15px;
+  margin:5px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.correct{background:green;}
+.wrong{background:red;}
+.next{background:blue;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🐞 Debugging Simulator</h1>
+
+  <h3 id="questionTitle"></h3>
+
+  <code id="codeBlock"></code>
+
+  <div id="options"></div>
+
+  <p id="feedback"></p>
+
+  <p id="score">Score: 0</p>
+
+  <button class="next" onclick="nextQuestion()">Next Question</button>
+</div>
+
+<script>
+let questions = [
+{
+  title: "Fix the bug",
+  code: "function add(a,b){ return a - b; }",
+  options: ["return a + b;", "return a * b;", "return a / b;"],
+  answer: "return a + b;",
+  hint: "Check the operator",
+  explanation: "You should use addition (+) instead of subtraction (-)"
+},
+{
+  title: "Fix the condition",
+  code: "if(a = 5){ console.log('Yes'); }",
+  options: ["if(a == 5)", "if(a === 5)", "Both are correct"],
+  answer: "Both are correct",
+  hint: "Assignment vs comparison",
+  explanation: "= assigns value, == or === compares values"
+},
+{
+  title: "Fix syntax error",
+  code: "console.log('Hello'",
+  options: ["Add )", "Add ;", "Add {}"],
+  answer: "Add )",
+  hint: "Missing bracket",
+  explanation: "Closing bracket ) is missing"
+}
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion(){
+  let q = questions[current];
+
+  document.getElementById("questionTitle").innerText = q.title;
+  document.getElementById("codeBlock").innerText = q.code;
+
+  let optionsHTML = "";
+  q.options.forEach(opt=>{
+    optionsHTML += `<button onclick="checkAnswer('${opt}')">${opt}</button>`;
+  });
+
+  document.getElementById("options").innerHTML = optionsHTML;
+  document.getElementById("feedback").innerText = "";
+}
+
+function checkAnswer(selected){
+  let q = questions[current];
+
+  if(selected === q.answer){
+    document.getElementById("feedback").innerHTML =
+      "✅ Correct! <br>" + q.explanation;
+    score++;
+  } else {
+    document.getElementById("feedback").innerHTML =
+      "❌ Wrong! Hint: " + q.hint;
+  }
+
+  document.getElementById("score").innerText = "Score: " + score;
+}
+
+function nextQuestion(){
+  current++;
+  if(current >= questions.length){
+    alert("Game Over! Your Score: " + score);
+    current = 0;
+    score = 0;
+  }
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
